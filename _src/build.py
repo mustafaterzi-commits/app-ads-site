@@ -38,7 +38,7 @@ APPS = [
      ['{phone}', '{tablet}', 'Android TV', 'Chromecast · DLNA']),
     ('words', 'Wavvy Words', 'wavvy-words.png', 'https://words.rizeteknoloji.com.tr/', 'com.wavvy.words', True,
      ['{phone}', '{tablet}', 'A1 → C1']),
-    ('surf', 'Wavvy Surf', 'wavvy-surf.png', 'https://surf.rizeteknoloji.com.tr/', 'com.wavvy.surf', False,
+    ('surf', 'Wavvy Surf', 'wavvy-surf.png', 'https://surf.rizeteknoloji.com.tr/', 'com.wavvy.surf', True,
      ['Android TV', 'Google TV', '{adblock}']),
 ]
 
