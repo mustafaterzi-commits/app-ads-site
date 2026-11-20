@@ -27,7 +27,7 @@ SITE_PATHS = {'tv': _LANG_DIRS, 'cam': _LANG_DIRS, 'player': _LANG_DIRS, 'vault'
 # (kimlik, ad, simge, site, paket, live, etiketler). {…} etiketleri strings.json'dan çevrilir.
 APPS = [
     ('tv', 'Wavvy TV Plus', 'wavvy-tv-plus.png', 'https://tvplus.rizeteknoloji.com.tr/', 'com.wavvy.tvplus', True,
-     ['Android TV', '{phone}', '{tablet}', '{langs43}']),
+     ['Android TV', 'Fire TV', '{phone}', '{tablet}', '{langs43}']),
     ('cam', 'Wavvy IP Camera', 'wavvy-cam.png', 'https://cam.rizeteknoloji.com.tr/', 'com.wavvy.cam', True,
      ['Android TV', '{phone}', '{tablet}', 'RTSP · ONVIF']),
     ('player', 'Wavvy Player', 'wavvy-player.png', 'https://player.rizeteknoloji.com.tr/', 'com.wavvy.player', True,
@@ -42,13 +42,17 @@ APPS = [
      ['Android TV', 'Google TV', '{adblock}']),
 ]
 
+# Amazon Appstore'da da yayında olanlar (Fire TV). TV Plus 2026-11-20'de yayına girdi (ASIN B0HRSSWND1).
+# iPhone ve LG henüz yayında DEĞİL: sitede "var" denmez, ancak "yakında" (sahip 2026-11-20).
+AMAZON = {'tv': 'https://www.amazon.com/dp/B0HRSSWND1'}
+
 # Sosyal medya bio linki apps/index.html (_src/links.html, yalnız İngilizce): sosyal medya planındaki sıra, tek satırlık metin.
 # Play linkleri sayfada ?s=<platform> ile utm_source alır; yayında olmayan uygulama kendi sitesine gider.
 LINKS = [
     ('cam', 'All your IP cameras on your phone and TV. Any brand, one app.'),
     ('beam', 'Send photos, videos and links from your phone to your TV.'),
     ('vault', 'Passwords, PINs and cards that never leave your phone.'),
-    ('tv', 'A clean player for your own playlists, on phone and TV.'),
+    ('tv', 'A clean player for your own playlists, on phone, Android TV and Fire TV.'),
     ('player', 'Plays every video file, from your phone, NAS or PC.'),
     ('words', 'Learn English with a crossword in your own language.'),
     ('surf', 'The web on your TV, without the ads. Your remote is the mouse.'),
@@ -142,6 +146,7 @@ SCENES = {
 }
 
 GP = '<svg aria-hidden="true"><use href="#gp"/></svg>'
+AMZ = '<svg aria-hidden="true"><use href="#amz"/></svg>'
 
 
 def esc(s):
@@ -164,7 +169,10 @@ def tile(app, t, code):
     tag_html = ''.join(f'<li>{esc(x.format(**t))}</li>' for x in tags)
     play = (f'<a class="btn solid" href="https://play.google.com/store/apps/details?id={pkg}&amp;hl={t["play_hl"]}">{GP}Google Play</a>'
             if live else '')
-    status = f'<span class="st{" live" if live else ""}">{esc(t["live"] if live else t["soon"])}</span>'
+    if aid in AMAZON:
+        play += f'<a class="btn solid" href="{AMAZON[aid]}">{AMZ}Amazon Appstore</a>'
+    label = t['live_amz'] if aid in AMAZON else t['live'] if live else t['soon']
+    status = f'<span class="st{" live" if live else ""}">{esc(label)}</span>'
     wide = ' wide' if aid == 'tv' else ' wide2' if aid == 'surf' else ''
     return (f'    <article class="tile{wide}" style="--c:var(--{aid})">\n'
             f'     <div class="txt">\n'
