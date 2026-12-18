@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.png" sizes="192x192" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0b1533">
+<meta name="theme-color" content="#05070f">
 <meta property="og:site_name" content="Wavvy">
 <meta property="og:title" content="Wavvy apps">
 <meta property="og:description" content="Apps for your phone and TV.">
@@ -19,51 +19,53 @@
 <meta property="og:image" content="https://tvplus.rizeteknoloji.com.tr/img/og.jpg">
 <link rel="stylesheet" href="/fonts/wavvy.css">
 <style>
-/* Sosyal medya bio linki: tek sütun, telefon için. Renkler ana sayfayla aynı; her uygulama kendi renginde satır. */
+/* Sosyal medya bio linki: tek sütun, telefon için. "Gece" dili (2026-12-18, ana sayfayla aynı): koyu zemin, cam satırlar,
+   her uygulama kendi renginde parıltı. */
 :root{
-  --bg:#f2f4f8; --card:#fff; --line:#dde2ec; --ink:#0b1533; --muted:#4b5672; --accent:#0b4dff;
-  --tv:#1f4fd8; --cam:#17753a; --player:#6a3fc9; --vault:#35557a; --beam:#b84e0c; --words:#0e6b6b; --surf:#0b5f8f;
-  --gold:#ffc233; --navy:#0b1533;
+  --bg:#05070f; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.1); --ink:#f3f6ff; --muted:#b3bcd6; --dim:#7f89a8;
+  --tv:#4f7dff; --cam:#2fd27a; --player:#a27bff; --vault:#7fa6d6; --beam:#ff8a3d; --words:#42e6e6; --surf:#38bdf8;
+  --gold:#ffc233; --navy:#05070f; --grad:linear-gradient(100deg,#4df0d0,#38bdf8,#4f7dff,#a28bff); --ease:cubic-bezier(.2,.7,.2,1);
   --display:"Bricolage Grotesque","Arial Narrow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#070c1c; --card:#111a35; --line:#242e54; --ink:#eef2ff; --muted:#a3adc9; --accent:#7b9cff;
-}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 80% 45% at 20% -5%,rgba(56,189,248,.22),transparent 70%),radial-gradient(ellipse 70% 40% at 95% 10%,rgba(162,139,255,.2),transparent 70%)}
 a{color:inherit;text-decoration:none}
 h1,h2,p,ul{margin:0;padding:0}
 ul{list-style:none}
 img,svg{display:block}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.w{max-width:520px;margin:0 auto;padding:36px 16px 28px}
+:focus-visible{outline:2px solid #8fd9ff;outline-offset:3px;border-radius:8px}
+.w{max-width:520px;margin:0 auto;padding:40px 16px 30px}
 
-.hd{text-align:center;margin-bottom:26px}
-.icons{display:flex;justify-content:center;margin-bottom:16px}
-.icons img{width:40px;height:40px;border-radius:11px;background:#fff;box-shadow:0 0 0 3px var(--bg);margin-left:-8px}
+.hd{text-align:center;margin-bottom:28px}
+.icons{display:flex;justify-content:center;margin-bottom:18px}
+.icons img{width:42px;height:42px;border-radius:12px;background:#fff;box-shadow:0 0 0 3px var(--bg),0 10px 24px -8px rgba(0,0,0,.8);margin-left:-9px}
 .icons img:first-child{margin-left:0}
-h1{font:800 40px/1 var(--display);letter-spacing:-.03em}
-.hd p{color:var(--muted);margin-top:8px}
+h1{font:800 46px/1 var(--display);letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd p{color:var(--muted);margin-top:10px}
 
 .apps{display:grid;gap:12px}
-.app{display:grid;grid-template-columns:52px 1fr;gap:6px 14px;align-items:center;border-radius:22px;background:var(--c);color:#fff;padding:16px}
-.app img{grid-row:span 2;width:52px;height:52px;border-radius:14px;background:#fff}
-.app h2{font:800 21px/1.1 var(--display);letter-spacing:-.015em}
-.app p{font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.9)}
-.app .act{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px;border-radius:999px;padding:11px 16px;font-weight:700;font-size:15px;background:#fff;color:var(--navy)}
+.app{position:relative;overflow:hidden;display:grid;grid-template-columns:52px 1fr;gap:6px 14px;align-items:center;border-radius:24px;padding:16px;
+  background:radial-gradient(ellipse 90% 120% at 0 0,color-mix(in srgb,var(--c) 26%,transparent),transparent 65%),linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  box-shadow:inset 0 0 0 1px var(--line);transition:transform .35s var(--ease),box-shadow .35s}
+.app:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 26px 50px -30px color-mix(in srgb,var(--c) 90%,transparent)}
+.app img{grid-row:span 2;width:52px;height:52px;border-radius:14px;background:#fff;box-shadow:0 10px 26px -10px color-mix(in srgb,var(--c) 90%,transparent)}
+.app h2{font:800 21px/1.1 var(--display);letter-spacing:-.02em}
+.app p{font-size:14.5px;line-height:1.38;color:var(--muted)}
+.app .act{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px;border-radius:999px;padding:11px 16px;font-weight:700;font-size:15px;background:#fff;color:var(--navy);transition:background .25s}
 .app .act svg{width:19px;height:19px}
-.app:hover .act{background:var(--gold)}
-.app :focus-visible,.app:focus-visible{outline-color:#fff}
-.app.soon{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.app.soon p{color:var(--muted)}
-.app.soon .act{background:none;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600}
-.app.soon:hover .act{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.app:hover .act{background:#eaf6ff}
+.app.soon{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015))}
+.app.soon .act{background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+.app.soon:hover .act{background:rgba(255,255,255,.05);color:var(--ink)}
 
-footer{text-align:center;color:var(--muted);font-size:14px;margin-top:28px;display:grid;gap:6px}
-footer a{text-decoration:underline;text-underline-offset:3px}
+footer{text-align:center;color:var(--dim);font-size:14px;margin-top:30px;display:grid;gap:6px}
+footer a{text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
 footer a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.app{transition:none}}
 </style>
 </head>
 <body>
