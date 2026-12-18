@@ -167,23 +167,73 @@ def tile(app, t, code):
     aid, name, icon, site, pkg, live, tags = app
     site += SITE_PATHS.get(aid, {}).get(code, '')
     tag_html = ''.join(f'<li>{esc(x.format(**t))}</li>' for x in tags)
-    play = (f'<a class="btn solid" href="https://play.google.com/store/apps/details?id={pkg}&amp;hl={t["play_hl"]}">{GP}Google Play</a>'
+    play = (f'<a class="btn white sm" href="https://play.google.com/store/apps/details?id={pkg}&amp;hl={t["play_hl"]}">{GP}Google Play</a>'
             if live else '')
     if aid in AMAZON:
-        play += f'<a class="btn solid" href="{AMAZON[aid]}">{AMZ}Amazon Appstore</a>'
+        play += f'<a class="btn white sm" href="{AMAZON[aid]}">{AMZ}Amazon Appstore</a>'
     label = t['live_amz'] if aid in AMAZON else t['live'] if live else t['soon']
     status = f'<span class="st{" live" if live else ""}">{esc(label)}</span>'
     wide = ' wide' if aid == 'tv' else ' wide2' if aid == 'surf' else ''
-    return (f'    <article class="tile{wide}" style="--c:var(--{aid})">\n'
+    return (f'    <article class="tile rv{wide}" style="--c:var(--{aid})">\n'
             f'     <div class="txt">\n'
             f'      <div class="top"><img src="{img_url(icon)}" alt="" width="48" height="48" loading="lazy">{status}</div>\n'
             f'      <h3>{name}</h3>\n'
             f'      <p>{esc(t[aid])}</p>\n'
             f'      <ul class="tags">{tag_html}</ul>\n'
-            f'      <div class="acts">{play}<a class="btn ghost" href="{site}">{esc(t["site"])}</a></div>\n'
+            f'      <div class="acts">{play}<a class="btn glass sm" href="{site}">{esc(t["site"])}</a></div>\n'
             f'     </div>\n'
             f'     <div class="art"><svg viewBox="0 0 160 100" aria-hidden="true">{SCENES[aid]}</svg></div>\n'
             f'    </article>')
+
+
+# --- "Gece" tasarımı (2026-12-18): açılıştaki dalgalar, akan şerit, aile turu, son çağrı ---
+
+def shot_url(aid):
+    # Uygulama ekranları img/shots/<kimlik>.webp: Google Play'deki güncel mağaza setinden (2026-12-18; TV Plus ve Surf
+    # kendi sitelerinden, ikisi de Play setiyle aynı). Mağaza görselleri değişince buradaki dosyayı da yenile.
+    return img_url('shots/' + aid + '.webp')
+
+
+def waves_svg():
+    """Açılışın arkasında akan dalga çizgileri: iki periyot yan yana, CSS yarısı kadar kaydırıp döngü yapar."""
+    def wave(y, amp, period, width=2880):
+        d = f'M0 {y}'
+        x = 0
+        while x < width:
+            d += f' C{x + period / 4:.0f} {y - amp} {x + period / 4:.0f} {y - amp} {x + period / 2:.0f} {y}'
+            d += f' S{x + period * 3 / 4:.0f} {y + amp} {x + period:.0f} {y}'
+            x += period
+        return d
+    lines = [(150, 34, 480, 1.6, .55), (190, 48, 720, 1.2, .35), (235, 26, 360, 1, .25), (270, 60, 960, 1.4, .3)]
+    p1 = ''.join(f'<path d="{wave(y, a, per)}" stroke-width="{w}" opacity="{o}"/>' for y, a, per, w, o in lines[:2])
+    p2 = ''.join(f'<path d="{wave(y, a, per)}" stroke-width="{w}" opacity="{o}"/>' for y, a, per, w, o in lines[2:])
+    defs = ('<defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#4df0d0"/>'
+            '<stop offset=".5" stop-color="#4f7dff"/><stop offset="1" stop-color="#a28bff"/></linearGradient></defs>')
+    return (f'<svg viewBox="0 0 2880 420" preserveAspectRatio="none">{defs}{p1}</svg>'
+            f'<svg class="l2" viewBox="0 0 2880 420" preserveAspectRatio="none">{p2}</svg>')
+
+
+BAND = ['Android TV', 'M3U', 'Xtream Codes', 'Stalker', 'Google TV', 'RTSP', 'ONVIF', 'NVR', 'Fire TV', 'MKV', '4K HDR',
+        'SMB · NAS', 'Chromecast', 'DLNA', 'AES-256', 'Autofill', 'A1 → C1', 'AdBlock', 'EPG', 'Multi-View', 'Cloud Sync']
+
+
+def tour_parts(t, code):
+    tabs, shots, caps = [], [], []
+    for i, app in enumerate(APPS):
+        aid, name, icon, site, pkg, live, tags = app
+        site += SITE_PATHS.get(aid, {}).get(code, '')
+        tag_html = ''.join(f'<li>{esc(x.format(**t))}</li>' for x in tags)
+        tabs.append(f'     <button class="ti" type="button" role="tab" id="t-{aid}" aria-selected="{"true" if i == 0 else "false"}" '
+                    f'style="--c:var(--{aid})"><span class="n">{i + 1:02d}</span><img src="{img_url(icon)}" alt="" width="30" height="30">'
+                    f'<span class="tn">{name}</span><ul class="tg">{tag_html}</ul><span class="bar"><i></i></span></button>')
+        first = i == 0
+        shots.append(f'      <img src="{shot_url(aid)}" alt="{att(name)}" width="1280" height="720"'
+                     f'{" class=" + chr(34) + "on" + chr(34) if first else ""} loading="{"eager" if first else "lazy"}" decoding="async">')
+        play = (f'<a class="btn white sm" href="https://play.google.com/store/apps/details?id={pkg}&amp;hl={t["play_hl"]}">{GP}Google Play</a>'
+                if live else '')
+        caps.append(f'      <div{"" if first else " hidden"}><p>{esc(t[aid])}</p><div class="acts">{play}'
+                    f'<a class="btn glass sm" href="{site}">{esc(t["site"])}</a></div></div>')
+    return '\n'.join(tabs), '\n'.join(shots), '\n'.join(caps)
 
 
 def links_page():
@@ -255,7 +305,16 @@ def main():
                 f'{" aria-current=" + chr(34) + "page" + chr(34) if c == code else ""}>{esc(o["name"])}</a></li>'
                 for c, o in strings.items()),
             tiles='\n'.join(tile(a, t, code) for a in APPS),
+            waves=waves_svg(),
+            news_href='https://tvplus.rizeteknoloji.com.tr/' + SITE_PATHS['tv'].get(code, ''),
+            plat=''.join(f'<li>{esc(x)}</li>' for x in ('Android TV', 'Google TV', 'Fire TV', t['phone'], t['tablet'])),
+            band=''.join(f'<li>{esc(x)}</li>' for x in BAND * 2),
+            shot_tv=shot_url('tv'), shot_cam=shot_url('cam'), shot_player=shot_url('player'),
+            icon_tv=img_url('wavvy-tv-plus.png'), icon_cam=img_url('wavvy-cam.png'),
+            cta_icons=''.join(f'<img src="{img_url(a[2])}" alt="{att(a[1])}" width="58" height="58" loading="lazy">' for a in APPS),
+            tour_title=t['tour_title'], why_title=t['why_title'], cta_title=t['cta_title'],
         )
+        v['tour_tabs'], v['tour_shots'], v['tour_caps'] = tour_parts(t, code)
         page = template
         for k, x in v.items():
             page = page.replace('{{' + k + '}}', x)
