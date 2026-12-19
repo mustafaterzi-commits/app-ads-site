@@ -10,15 +10,17 @@ HOME = os.path.expanduser('~')
 GUIDES = {
     'tv': ('MyApplication', 'https://tvplus.rizeteknoloji.com.tr',
            ['iptv-player', 'tivimate-alternative', 'iptv-smarters-alternative', 'ott-navigator-alternative',
-            'iptv-player-fire-tv-vega-os', 'iptv-buffering', 'wavvy-tv-plus-vs-tivimate', 'iptv-player-phone-and-tv-sync']),
+            'iptv-player-fire-tv-vega-os', 'iptv-buffering', 'iptv-error-codes', 'iptv-guide-wrong-or-empty', 'wavvy-tv-plus-vs-tivimate', 'iptv-player-phone-and-tv-sync']),
     'player': ('WavvyPlayer', 'https://player.rizeteknoloji.com.tr',
-               ['video-player', 'play-pc-nas-videos-on-android-tv', 'subtitles-on-android-tv']),
+               ['video-player', 'play-pc-nas-videos-on-android-tv', 'subtitles-on-android-tv', 'mkv-no-sound-on-android-tv', 'usb-drive-on-android-tv']),
     'cam': ('WavvyCam', 'https://cam.rizeteknoloji.com.tr',
-            ['ip-camera-app', 'rtsp-url-list', 'tapo-camera-on-android-tv', 'reolink-camera-on-android-tv']),
+            ['ip-camera-app', 'rtsp-url-list', 'tapo-camera-on-android-tv', 'reolink-camera-on-android-tv',
+             'hikvision-dahua-recorder-on-android-tv', 'find-camera-ip-address']),
     'beam': ('WavvyBeam', 'https://beam.rizeteknoloji.com.tr',
-             ['cast-phone-to-tv', 'cast-to-tv-without-chromecast', 'chromecast-no-sound', 'lost-android-tv-remote']),
-    'words': ('WavvyWords', 'https://words.rizeteknoloji.com.tr', ['learn-english-words-game']),
-    'surf': ('WavvySurf', 'https://surf.rizeteknoloji.com.tr', ['android-tv-browser']),
+             ['cast-phone-to-tv', 'cast-to-tv-without-chromecast', 'chromecast-no-sound', 'phone-does-not-find-tv',
+              'cast-video-with-subtitles', 'lost-android-tv-remote']),
+    'words': ('WavvyWords', 'https://words.rizeteknoloji.com.tr', ['learn-english-words-game', 'how-many-english-words']),
+    'surf': ('WavvySurf', 'https://surf.rizeteknoloji.com.tr', ['android-tv-browser', 'type-on-android-tv']),
 }
 T = {
     'en': ('Guides', 'Answers to common questions about IPTV players, IP cameras, video files and casting to a TV.'),
