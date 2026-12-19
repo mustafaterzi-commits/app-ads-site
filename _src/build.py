@@ -13,6 +13,8 @@ Yeni dil: strings.json'a aynı anahtarlarla bir blok ekle, betiği çalıştır.
 """
 import datetime, hashlib, html, json, os, sys
 
+import guides
+
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 BASE = 'https://rizeteknoloji.com.tr'
@@ -312,6 +314,7 @@ def main():
             shot_tv=shot_url('tv'), shot_cam=shot_url('cam'), shot_player=shot_url('player'),
             icon_tv=img_url('wavvy-tv-plus.png'), icon_cam=img_url('wavvy-cam.png'),
             cta_icons=''.join(f'<img src="{img_url(a[2])}" alt="{att(a[1])}" width="58" height="58" loading="lazy">' for a in APPS),
+            guides_href=guides.path(code, strings), guides_label=esc(guides.label(code)),
             tour_title=t['tour_title'], why_title=t['why_title'], cta_title=t['cta_title'],
         )
         v['tour_tabs'], v['tour_shots'], v['tour_caps'] = tour_parts(t, code)
@@ -327,12 +330,16 @@ def main():
         print(f'{code:6} {os.path.relpath(out, ROOT)}')
 
     links_page()
+    guide_paths = guides.build(ROOT, SRC, BASE, strings, APPS, img_url, esc, att)
 
     urls = []
     for t in strings.values():
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{BASE}{o["path"]}"/>' for c, o in strings.items())
         urls.append(f'  <url><loc>{BASE}{t["path"]}</loc><lastmod>{today.isoformat()}</lastmod>'
                     f'<priority>{"1.0" if t["path"] == "/" else "0.8"}</priority>{alts}</url>')
+    alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{BASE}{p}"/>' for c, p in zip(strings, guide_paths))
+    urls += [f'  <url><loc>{BASE}{p}</loc><lastmod>{today.isoformat()}</lastmod><priority>0.6</priority>{alts}</url>'
+             for p in guide_paths]
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

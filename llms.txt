@@ -1,0 +1,39 @@
+# Rize Teknoloji (Wavvy apps)
+
+> Rize Teknoloji is the publisher name of an independent app developer. It makes the Wavvy apps for Android phones, tablets and TVs. Each app has its own website with facts, prices and limits.
+
+## Apps
+
+- [Wavvy TV Plus](https://tvplus.rizeteknoloji.com.tr/): Load your own M3U, Xtream Codes or Stalker playlist and watch live TV, movies and series with a TV guide, Multi-View and Cloud Sync. Details: https://tvplus.rizeteknoloji.com.tr/llms.txt
+- [Wavvy IP Camera](https://cam.rizeteknoloji.com.tr/): Watch your RTSP and ONVIF IP cameras on the TV, phone or tablet, several at once in a multi-camera grid. Details: https://cam.rizeteknoloji.com.tr/llms.txt
+- [Wavvy Player](https://player.rizeteknoloji.com.tr/): Play MKV, MP4 and 4K HDR video from your device, USB, SMB/NAS, WebDAV, FTP and DLNA, with subtitles and surround sound. Details: https://player.rizeteknoloji.com.tr/llms.txt
+- [Wavvy Vault](https://vault.rizeteknoloji.com.tr/): An offline password manager: passwords, PINs and cards in an encrypted vault on your phone, with fingerprint unlock and autofill. No account, no cloud.
+- [Wavvy Beam](https://beam.rizeteknoloji.com.tr/): Cast videos, music and photos from your phone to Chromecast, Google TV and DLNA smart TVs, and use your phone as an Android TV remote. Details: https://beam.rizeteknoloji.com.tr/llms.txt
+- [Wavvy Words](https://words.rizeteknoloji.com.tr/): An arrow-word crossword for people learning English: clues in your own language, answers in English. Levels A1 to C2, a word notebook, offline play. Details: https://words.rizeteknoloji.com.tr/llms.txt
+- [Wavvy Surf](https://surf.rizeteknoloji.com.tr/): A fast web browser for Android TV and Google TV that blocks ads and trackers. Your remote works as a mouse, videos play full screen, and you can type on your phone. Details: https://surf.rizeteknoloji.com.tr/llms.txt
+
+## Guides
+
+- [Which IPTV player should you choose? (2026)](https://tvplus.rizeteknoloji.com.tr/guides/iptv-player.html)
+- [TiviMate alternatives in 2026: which player for which need](https://tvplus.rizeteknoloji.com.tr/guides/tivimate-alternative.html)
+- [IPTV Smarters Pro: what to use instead in 2026](https://tvplus.rizeteknoloji.com.tr/guides/iptv-smarters-alternative.html)
+- [OTT Navigator not on Google Play? What you can use instead](https://tvplus.rizeteknoloji.com.tr/guides/ott-navigator-alternative.html)
+- [IPTV player for Fire TV Sticks with Vega OS](https://tvplus.rizeteknoloji.com.tr/guides/iptv-player-fire-tv-vega-os.html)
+- [IPTV keeps buffering or freezing: how to find the cause](https://tvplus.rizeteknoloji.com.tr/guides/iptv-buffering.html)
+- [Wavvy TV Plus vs TiviMate: which IPTV player fits you?](https://tvplus.rizeteknoloji.com.tr/guides/wavvy-tv-plus-vs-tivimate.html)
+- [An IPTV player that syncs your phone and your TV](https://tvplus.rizeteknoloji.com.tr/guides/iptv-player-phone-and-tv-sync.html)
+- [Which video player for Android TV and phone? (2026)](https://player.rizeteknoloji.com.tr/guides/video-player.html)
+- [Play videos from your PC or NAS on Android TV, without copying them](https://player.rizeteknoloji.com.tr/guides/play-pc-nas-videos-on-android-tv.html)
+- [Subtitles on Android TV: not showing, wrong letters or out of sync](https://player.rizeteknoloji.com.tr/guides/subtitles-on-android-tv.html)
+- [Which app to watch IP cameras on TV and phone? (2026)](https://cam.rizeteknoloji.com.tr/guides/ip-camera-app.html)
+- [RTSP address list: stream URLs for Tapo, Reolink, Hikvision, Dahua and more](https://cam.rizeteknoloji.com.tr/guides/rtsp-url-list.html)
+- [Watch a Tapo camera on Android TV or Fire TV](https://cam.rizeteknoloji.com.tr/guides/tapo-camera-on-android-tv.html)
+- [Watch a Reolink camera on Android TV or Fire TV](https://cam.rizeteknoloji.com.tr/guides/reolink-camera-on-android-tv.html)
+- [Which app to cast from phone to TV? (2026)](https://beam.rizeteknoloji.com.tr/guides/cast-phone-to-tv.html)
+- [Cast videos to a Samsung, LG or Sony TV without Chromecast](https://beam.rizeteknoloji.com.tr/guides/cast-to-tv-without-chromecast.html)
+- [Chromecast shows the picture but no sound: how to fix it](https://beam.rizeteknoloji.com.tr/guides/chromecast-no-sound.html)
+- [Lost or broken Android TV remote: how to control the TV with your phone](https://beam.rizeteknoloji.com.tr/guides/lost-android-tv-remote.html)
+- [Which game helps you learn English words? (2026)](https://words.rizeteknoloji.com.tr/guides/learn-english-words-game.html)
+- [How to browse the web on Android TV (2026)](https://surf.rizeteknoloji.com.tr/guides/android-tv-browser.html)
+
+All guides, also in other languages: https://rizeteknoloji.com.tr/guides/

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gidsen · Wavvy</title>
+<meta name="description" content="Antwoorden op veelgestelde vragen over IPTV-spelers, IP-camera&#x27;s, videobestanden en casten naar de tv.">
+<link rel="canonical" href="https://rizeteknoloji.com.tr/nl/guides/">
+<link rel="alternate" hreflang="en" href="https://rizeteknoloji.com.tr/guides/">
+<link rel="alternate" hreflang="tr" href="https://rizeteknoloji.com.tr/tr/guides/">
+<link rel="alternate" hreflang="pt-BR" href="https://rizeteknoloji.com.tr/pt-br/guides/">
+<link rel="alternate" hreflang="de" href="https://rizeteknoloji.com.tr/de/guides/">
+<link rel="alternate" hreflang="es" href="https://rizeteknoloji.com.tr/es/guides/">
+<link rel="alternate" hreflang="fr" href="https://rizeteknoloji.com.tr/fr/guides/">
+<link rel="alternate" hreflang="nl" href="https://rizeteknoloji.com.tr/nl/guides/">
+<link rel="alternate" hreflang="hi" href="https://rizeteknoloji.com.tr/hi/guides/">
+<link rel="alternate" hreflang="x-default" href="https://rizeteknoloji.com.tr/guides/">
+<link rel="icon" href="/favicon.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#05070f">
+<meta property="og:site_name" content="Wavvy">
+<meta property="og:title" content="Gidsen · Wavvy">
+<meta property="og:description" content="Antwoorden op veelgestelde vragen over IPTV-spelers, IP-camera&#x27;s, videobestanden en casten naar de tv.">
+<meta property="og:url" content="https://rizeteknoloji.com.tr/nl/guides/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tvplus.rizeteknoloji.com.tr/img/og.jpg">
+<link rel="stylesheet" href="/fonts/wavvy.css">
+<style>
+/* Sosyal medya bio linki: tek sütun, telefon için. "Gece" dili (2026-12-18, ana sayfayla aynı): koyu zemin, cam satırlar,
+   her uygulama kendi renginde parıltı. */
+:root{
+  --bg:#05070f; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.1); --ink:#f3f6ff; --muted:#b3bcd6; --dim:#7f89a8;
+  --tv:#4f7dff; --cam:#2fd27a; --player:#a27bff; --vault:#7fa6d6; --beam:#ff8a3d; --words:#42e6e6; --surf:#38bdf8;
+  --gold:#ffc233; --navy:#05070f; --grad:linear-gradient(100deg,#4df0d0,#38bdf8,#4f7dff,#a28bff); --ease:cubic-bezier(.2,.7,.2,1);
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 80% 45% at 20% -5%,rgba(56,189,248,.22),transparent 70%),radial-gradient(ellipse 70% 40% at 95% 10%,rgba(162,139,255,.2),transparent 70%)}
+a{color:inherit;text-decoration:none}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+img,svg{display:block}
+:focus-visible{outline:2px solid #8fd9ff;outline-offset:3px;border-radius:8px}
+.w{max-width:520px;margin:0 auto;padding:40px 16px 30px}
+
+.hd{text-align:center;margin-bottom:28px}
+.icons{display:flex;justify-content:center;margin-bottom:18px}
+.icons img{width:42px;height:42px;border-radius:12px;background:#fff;box-shadow:0 0 0 3px var(--bg),0 10px 24px -8px rgba(0,0,0,.8);margin-left:-9px}
+.icons img:first-child{margin-left:0}
+h1{font:800 46px/1 var(--display);letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd p{color:var(--muted);margin-top:10px}
+
+.apps{display:grid;gap:12px}
+.app{position:relative;overflow:hidden;display:grid;grid-template-columns:52px 1fr;gap:6px 14px;align-items:center;border-radius:24px;padding:16px;
+  background:radial-gradient(ellipse 90% 120% at 0 0,color-mix(in srgb,var(--c) 26%,transparent),transparent 65%),linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  box-shadow:inset 0 0 0 1px var(--line);transition:transform .35s var(--ease),box-shadow .35s}
+.app:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 26px 50px -30px color-mix(in srgb,var(--c) 90%,transparent)}
+.app img{grid-row:span 2;width:52px;height:52px;border-radius:14px;background:#fff;box-shadow:0 10px 26px -10px color-mix(in srgb,var(--c) 90%,transparent)}
+.app h2{font:800 21px/1.1 var(--display);letter-spacing:-.02em}
+.app p{font-size:14.5px;line-height:1.38;color:var(--muted)}
+.app .act{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px;border-radius:999px;padding:11px 16px;font-weight:700;font-size:15px;background:#fff;color:var(--navy);transition:background .25s}
+.app .act svg{width:19px;height:19px}
+.app:hover .act{background:#eaf6ff}
+.app.soon{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015))}
+.app.soon .act{background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+.app.soon:hover .act{background:rgba(255,255,255,.05);color:var(--ink)}
+
+footer{text-align:center;color:var(--dim);font-size:14px;margin-top:30px;display:grid;gap:6px}
+footer a{text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+footer a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.app{transition:none}}
+
+.w{max-width:760px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:34px;font-size:14.5px;color:var(--muted)}
+.top .brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink)}
+.top .brand img{width:28px;height:28px;border-radius:8px}
+.langs{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:34px;font-size:14px;color:var(--muted);justify-content:center}
+.langs a{padding:6px 0}.langs a:hover{color:var(--ink);text-decoration:underline}.langs [aria-current]{color:var(--ink);font-weight:700}
+h1{line-height:1.12;padding-bottom:.06em}
+.hd{text-align:left}.hd p{font-size:17px;max-width:56ch}
+.g{display:block;border-radius:24px;padding:20px 20px 10px;margin-bottom:14px;box-shadow:inset 0 0 0 1px var(--line);
+  background:radial-gradient(ellipse 90% 120% at 0 0,color-mix(in srgb,var(--c) 20%,transparent),transparent 65%),linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02))}
+.g h2{display:flex;align-items:center;gap:12px;font:800 21px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:8px}
+.g h2 img{width:38px;height:38px;border-radius:11px;background:#fff}
+.g li{border-top:1px solid var(--line)}
+.g li a{display:block;padding:13px 2px;font-size:16px;line-height:1.4;color:#dfe5f8}
+.g li a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<main class="w">
+ <div class="top"><a class="brand" href="/nl/"><img src="/favicon.png" alt="" width="28" height="28">Rize Teknoloji</a></div>
+ <header class="hd"><h1>Gidsen</h1><p>Antwoorden op veelgestelde vragen over IPTV-spelers, IP-camera's, videobestanden en casten naar de tv.</p></header>
+ <section class="g" style="--c:var(--tv)"><h2><img src="/img/wavvy-tv-plus.png?v=47f30e9c" alt="" width="38" height="38">Wavvy TV Plus</h2><ul><li><a href="https://tvplus.rizeteknoloji.com.tr/nl/iptv-player.html">Welke IPTV-speler kun je het best kiezen? (2026)</a></li><li><a href="https://tvplus.rizeteknoloji.com.tr/nl/tivimate-alternative.html">Alternatieven voor TiviMate in 2026: welke speler past bij jou?</a></li><li><a href="https://tvplus.rizeteknoloji.com.tr/nl/iptv-smarters-alternative.html">IPTV Smarters Pro: wat kun je in 2026 gebruiken?</a></li><li><a href="https://tvplus.rizeteknoloji.com.tr/nl/ott-navigator-alternative.html">OTT Navigator niet op Google Play? Dit kun je in plaats daarvan gebruiken</a></li><li><a href="https://tvplus.rizeteknoloji.com.tr/nl/iptv-player-fire-tv-vega-os.html">IPTV-speler voor Fire TV Sticks met Vega OS</a></li><li><a href="https://tvplus.rizeteknoloji.com.tr/nl/iptv-buffering.html">IPTV blijft bufferen of loopt vast: zo vind je de oorzaak</a></li></ul></section>
+ <section class="g" style="--c:var(--player)"><h2><img src="/img/wavvy-player.png?v=ecd8351e" alt="" width="38" height="38">Wavvy Player</h2><ul><li><a href="https://player.rizeteknoloji.com.tr/nl/video-player.html">Welke videospeler voor Android TV en je telefoon? (2026)</a></li></ul></section>
+ <section class="g" style="--c:var(--beam)"><h2><img src="/img/wavvy-beam.png?v=8de315ca" alt="" width="38" height="38">Wavvy Beam</h2><ul><li><a href="https://beam.rizeteknoloji.com.tr/nl/cast-phone-to-tv.html">Welke app om van telefoon naar tv te casten? (2026)</a></li></ul></section>
+ <section class="g" style="--c:var(--surf)"><h2><img src="/img/wavvy-surf.png?v=6e816096" alt="" width="38" height="38">Wavvy Surf</h2><ul><li><a href="https://surf.rizeteknoloji.com.tr/nl/android-tv-browser.html">Internetten op Android TV: zo werkt het (2026)</a></li></ul></section>
+ <nav class="langs" aria-label="Taal"><a href="/guides/" hreflang="en" lang="en">English</a><a href="/tr/guides/" hreflang="tr" lang="tr">Türkçe</a><a href="/pt-br/guides/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/de/guides/" hreflang="de" lang="de">Deutsch</a><a href="/es/guides/" hreflang="es" lang="es">Español</a><a href="/fr/guides/" hreflang="fr" lang="fr">Français</a><a href="/nl/guides/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a><a href="/hi/guides/" hreflang="hi" lang="hi">हिन्दी</a></nav>
+</main>
+</body>
+</html>
