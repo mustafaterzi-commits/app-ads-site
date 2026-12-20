@@ -46,7 +46,21 @@ APPS = [
 
 # Amazon Appstore'da da yayında olanlar (Fire TV). TV Plus 2026-11-20'de yayına girdi (ASIN B0HRSSWND1).
 # iPhone ve LG henüz yayında DEĞİL: sitede "var" denmez, ancak "yakında" (sahip 2026-11-20).
-AMAZON = {'tv': 'https://www.amazon.com/dp/B0HRSSWND1'}
+AMAZON = {'tv': 'https://www.amazon.com/dp/B0HRSSWND1', 'cam': 'https://www.amazon.com/dp/B0GX32JMR7',
+          'player': 'https://www.amazon.com/dp/B0GXD83RJR'}
+
+
+def apps_ld():
+    """Şirketin uygulamaları (arama ve yapay zekâ için): her uygulama kendi sitesi + mağaza kayıtlarıyla."""
+    out = []
+    for aid, name, icon, site, pkg, live, _ in APPS:
+        if live:
+            play = 'https://play.google.com/store/apps/details?id=' + pkg
+            out.append({'@type': 'SoftwareApplication', '@id': site + '#app', 'name': name, 'url': site, 'applicationCategory': 'MobileApplication',
+                        'operatingSystem': 'Android, Fire OS' if aid in AMAZON else 'Android', 'installUrl': play,
+                        'sameAs': [play] + ([AMAZON[aid]] if aid in AMAZON else []),
+                        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'publisher': {'@id': BASE + '/#org'}})
+    return ',\n '.join(json.dumps(x, ensure_ascii=False) for x in out)
 
 # Sosyal medya bio linki apps/index.html (_src/links.html, yalnız İngilizce): sosyal medya planındaki sıra, tek satırlık metin.
 # Play linkleri sayfada ?s=<platform> ile utm_source alır; yayında olmayan uygulama kendi sitesine gider.
@@ -299,7 +313,7 @@ def main():
             title=esc(t['title']), description=att(t['description']), og_description=att(t['og_description']),
             nav_label=att(t['nav_label']), lang_label=att(t['lang_label']), lang_name=esc(t['name']), lang_short=code.split('-')[0].upper(),
             h1=t['h1'], hreflang=hreflang, year=str(today.year),
-            ld_langs=json.dumps(list(strings)),
+            ld_langs=json.dumps(list(strings)), apps_ld=apps_ld(),
             dev_url=f'https://play.google.com/store/apps/developer?id=Rize+Teknoloji&amp;hl={t["play_hl"]}',
             root_script=root_script(strings) if code == 'en' else '',
             langmenu='\n'.join(
