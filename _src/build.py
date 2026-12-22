@@ -28,7 +28,7 @@ SITE_PATHS = {'tv': _LANG_DIRS, 'cam': _LANG_DIRS, 'player': _LANG_DIRS, 'vault'
 
 # (kimlik, ad, simge, site, paket, live, etiketler). {…} etiketleri strings.json'dan çevrilir.
 APPS = [
-    ('tv', 'Wavvy TV Plus', 'wavvy-tv-plus.png', 'https://tvplus.rizeteknoloji.com.tr/', 'com.wavvy.tvplus', True,
+    ('tv', 'Wavvy TV Plus', 'wavvy-tv-plus.png', 'https://wavvytvplus.com/', 'com.wavvy.tvplus', True,
      ['Android TV', 'Fire TV', '{phone}', '{tablet}', '{langs43}']),
     ('cam', 'Wavvy IP Camera', 'wavvy-cam.png', 'https://cam.rizeteknoloji.com.tr/', 'com.wavvy.cam', True,
      ['Android TV', '{phone}', '{tablet}', 'RTSP · ONVIF']),
@@ -322,7 +322,7 @@ def main():
                 for c, o in strings.items()),
             tiles='\n'.join(tile(a, t, code) for a in APPS),
             waves=waves_svg(),
-            news_href='https://tvplus.rizeteknoloji.com.tr/' + SITE_PATHS['tv'].get(code, ''),
+            news_href='https://wavvytvplus.com/' + SITE_PATHS['tv'].get(code, ''),
             plat=''.join(f'<li>{esc(x)}</li>' for x in ('Android TV', 'Google TV', 'Fire TV', t['phone'], t['tablet'])),
             band=''.join(f'<li>{esc(x)}</li>' for x in BAND * 2),
             shot_tv=shot_url('tv'), shot_cam=shot_url('cam'), shot_player=shot_url('player'),

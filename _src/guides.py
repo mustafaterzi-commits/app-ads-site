@@ -8,7 +8,7 @@ import html, os, re
 HOME = os.path.expanduser('~')
 # kimlik: (depo, site, rehber dosyaları)
 GUIDES = {
-    'tv': ('MyApplication', 'https://tvplus.rizeteknoloji.com.tr',
+    'tv': ('MyApplication', 'https://wavvytvplus.com',
            ['iptv-player', 'tivimate-alternative', 'iptv-smarters-alternative', 'ott-navigator-alternative',
             'iptv-player-fire-tv-vega-os', 'iptv-buffering', 'iptv-error-codes', 'iptv-guide-wrong-or-empty', 'wavvy-tv-plus-vs-tivimate', 'iptv-player-phone-and-tv-sync']),
     'player': ('WavvyPlayer', 'https://player.rizeteknoloji.com.tr',
@@ -120,7 +120,7 @@ def build(root, src, base, strings, apps, img_url, esc, att):
 <meta property="og:description" content="{att(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://tvplus.rizeteknoloji.com.tr/img/og.jpg">
+<meta property="og:image" content="https://wavvytvplus.com/img/og.jpg">
 <link rel="stylesheet" href="/fonts/wavvy.css">
 <style>{style}{CSS}</style>
 </head>
