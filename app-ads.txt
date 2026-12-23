@@ -1,4 +1,5 @@
 google.com, pub-7927124218254646, DIRECT, f08c47fec0942fa0
+cas.ai, d4b79fc7-4b16-4c4b-abc0-b9df5f668b93, DIRECT
 # CAS.ai Updated Dec 14, 2026
 OwnerDomain=cas.ai
 cas.ai, 922e6092, DIRECT

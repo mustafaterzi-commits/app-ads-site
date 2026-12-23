@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Build app-ads.txt (kendi AdMob satırı + CAS listesi)
+      - name: Build app-ads.txt (kendi AdMob + CAS satıcı satırı + CAS listesi)
         run: |
           set -euo pipefail
           # Kaynak cas.ai: CAS panelinin denetlediği tam liste. GitHub'daki kopya (cleveradssolutions/App-ads.txt) daha kısa,
@@ -26,6 +26,7 @@ jobs:
           test "$(grep -cE '(DIRECT|RESELLER)' cas.txt)" -ge 6000
           {
             echo "google.com, pub-7927124218254646, DIRECT, f08c47fec0942fa0"
+            echo "cas.ai, d4b79fc7-4b16-4c4b-abc0-b9df5f668b93, DIRECT"   # CAS hesabımızın satıcı satırı (ortak listede yok, 2026-12-23)
             cat cas.txt
           } > app-ads.txt
           rm cas.txt
