@@ -17,7 +17,13 @@ jobs:
       - name: Build app-ads.txt (kendi AdMob satırı + CAS listesi)
         run: |
           set -euo pipefail
-          curl -fsSL https://raw.githubusercontent.com/cleveradssolutions/App-ads.txt/main/app-ads.txt -o cas.txt
+          # Kaynak cas.ai: CAS panelinin denetlediği tam liste. GitHub'daki kopya (cleveradssolutions/App-ads.txt) daha kısa,
+          # panel "Missing 399 lines" diyordu (2026-12-23).
+          curl -fsSL --retry 3 --retry-delay 10 --max-time 60 https://cas.ai/app-ads.txt -o cas.txt
+          # Bozuk / yarım liste gelirse iş burada durur, sitedeki dosya olduğu gibi kalır.
+          grep -q '^cas\.ai, 922e6092, DIRECT' cas.txt
+          if grep -qi '<html' cas.txt; then echo 'Liste yerine web sayfası geldi'; exit 1; fi
+          test "$(grep -cE '(DIRECT|RESELLER)' cas.txt)" -ge 6000
           {
             echo "google.com, pub-7927124218254646, DIRECT, f08c47fec0942fa0"
             cat cas.txt
