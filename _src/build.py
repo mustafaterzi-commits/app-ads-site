@@ -21,26 +21,26 @@ BASE = 'https://rizeteknoloji.com.tr'
 
 # Uygulama sitelerinin dil sayfaları: ana sitenin o dildeki sayfasından bağlantı doğrudan oraya gider; sitede o dil
 # yoksa köke (kök sayfa tarayıcı diline göre kendisi yönlendirir). Alt alan adları ana sitedeki dil seçimini
-# göremez (localStorage alan adına özel), dili bağlantı taşır. Words tek sayfa: Türkçe bölüm #tr.
+# göremez (localStorage alan adına özel), dili bağlantı taşır. Words'te Hollandaca tanıtım sayfası yok.
 _LANG_DIRS = {'tr': 'tr/', 'pt-BR': 'pt-br/', 'de': 'de/', 'es': 'es/', 'fr': 'fr/', 'nl': 'nl/', 'hi': 'hi/'}
 SITE_PATHS = {'tv': _LANG_DIRS, 'cam': _LANG_DIRS, 'player': _LANG_DIRS, 'vault': _LANG_DIRS, 'beam': _LANG_DIRS,
-              'words': {'tr': '#tr'}, 'surf': _LANG_DIRS}
+              'words': {k: v for k, v in _LANG_DIRS.items() if k != 'nl'}, 'surf': _LANG_DIRS}
 
 # (kimlik, ad, simge, site, paket, live, etiketler). {…} etiketleri strings.json'dan çevrilir.
 APPS = [
-    ('tv', 'Wavvy TV Plus', 'wavvy-tv-plus.png', 'https://wavvytvplus.com/', 'com.wavvy.tvplus', True,
+    ('tv', 'Wavvy TV Plus', 'wavvy-tv-plus.webp', 'https://wavvytvplus.com/', 'com.wavvy.tvplus', True,
      ['Android TV', 'Fire TV', '{phone}', '{tablet}', '{langs43}']),
-    ('cam', 'Wavvy IP Camera', 'wavvy-cam.png', 'https://cam.rizeteknoloji.com.tr/', 'com.wavvy.cam', True,
+    ('cam', 'Wavvy IP Camera', 'wavvy-cam.webp', 'https://cam.rizeteknoloji.com.tr/', 'com.wavvy.cam', True,
      ['Android TV', '{phone}', '{tablet}', 'RTSP · ONVIF']),
-    ('player', 'Wavvy Player', 'wavvy-player.png', 'https://player.rizeteknoloji.com.tr/', 'com.wavvy.player', True,
+    ('player', 'Wavvy Player', 'wavvy-player.webp', 'https://player.rizeteknoloji.com.tr/', 'com.wavvy.player', True,
      ['Android TV', '{phone}', '{tablet}', 'MKV · 4K · SMB']),
-    ('vault', 'Wavvy Vault', 'wavvy-vault.png', 'https://vault.rizeteknoloji.com.tr/', 'com.wavvy.vault', True,
+    ('vault', 'Wavvy Vault', 'wavvy-vault.webp', 'https://vault.rizeteknoloji.com.tr/', 'com.wavvy.vault', True,
      ['{phone}', '{tablet}', '{offline}']),
-    ('beam', 'Wavvy Beam', 'wavvy-beam.png', 'https://beam.rizeteknoloji.com.tr/', 'com.wavvy.beam', True,
+    ('beam', 'Wavvy Beam', 'wavvy-beam.webp', 'https://beam.rizeteknoloji.com.tr/', 'com.wavvy.beam', True,
      ['{phone}', '{tablet}', 'Android TV', 'Chromecast · DLNA']),
-    ('words', 'Wavvy Words', 'wavvy-words.png', 'https://words.rizeteknoloji.com.tr/', 'com.wavvy.words', True,
+    ('words', 'Wavvy Words', 'wavvy-words.webp', 'https://words.rizeteknoloji.com.tr/', 'com.wavvy.words', True,
      ['{phone}', '{tablet}', 'A1 → C2']),
-    ('surf', 'Wavvy Surf', 'wavvy-surf.png', 'https://surf.rizeteknoloji.com.tr/', 'com.wavvy.surf', True,
+    ('surf', 'Wavvy Surf', 'wavvy-surf.webp', 'https://surf.rizeteknoloji.com.tr/', 'com.wavvy.surf', True,
      ['Android TV', 'Google TV', '{adblock}']),
 ]
 
@@ -210,6 +210,11 @@ def shot_url(aid):
     return img_url('shots/' + aid + '.webp')
 
 
+def shot_set(aid):
+    # Telefon küçük kopyayı (800 px) indirir. Ekran görüntüsü değişince <kimlik>-800.webp de yenilenir.
+    return f"{img_url('shots/' + aid + '-800.webp')} 800w, {shot_url(aid)} 1280w"
+
+
 def waves_svg():
     """Açılışın arkasında akan dalga çizgileri: iki periyot yan yana, CSS yarısı kadar kaydırıp döngü yapar."""
     def wave(y, amp, period, width=2880):
@@ -243,7 +248,7 @@ def tour_parts(t, code):
                     f'style="--c:var(--{aid})"><span class="n">{i + 1:02d}</span><img src="{img_url(icon)}" alt="" width="30" height="30">'
                     f'<span class="tn">{name}</span><ul class="tg">{tag_html}</ul><span class="bar"><i></i></span></button>')
         first = i == 0
-        shots.append(f'      <img src="{shot_url(aid)}" alt="{att(name)}" width="1280" height="720"'
+        shots.append(f'      <img src="{shot_url(aid)}" srcset="{shot_set(aid)}" sizes="(max-width:900px) 92vw, 740px" alt="{att(name)}" width="1280" height="720"'
                      f'{" class=" + chr(34) + "on" + chr(34) if first else ""} loading="{"eager" if first else "lazy"}" decoding="async">')
         play = (f'<a class="btn white sm" href="https://play.google.com/store/apps/details?id={pkg}&amp;hl={t["play_hl"]}">{GP}Google Play</a>'
                 if live else '')
@@ -325,8 +330,8 @@ def main():
             news_href='https://wavvytvplus.com/' + SITE_PATHS['tv'].get(code, ''),
             plat=''.join(f'<li>{esc(x)}</li>' for x in ('Android TV', 'Google TV', 'Fire TV', t['phone'], t['tablet'])),
             band=''.join(f'<li>{esc(x)}</li>' for x in BAND * 2),
-            shot_tv=shot_url('tv'), shot_cam=shot_url('cam'), shot_player=shot_url('player'),
-            icon_tv=img_url('wavvy-tv-plus.png'), icon_cam=img_url('wavvy-cam.png'),
+            shot_tv=shot_url('tv'), set_tv=shot_set('tv'), set_cam=shot_set('cam'), set_player=shot_set('player'), shot_cam=shot_url('cam'), shot_player=shot_url('player'),
+            icon_tv=img_url('wavvy-tv-plus.webp'), icon_cam=img_url('wavvy-cam.webp'),
             cta_icons=''.join(f'<img src="{img_url(a[2])}" alt="{att(a[1])}" width="58" height="58" loading="lazy">' for a in APPS),
             guides_href=guides.path(code, strings), guides_label=esc(guides.label(code)),
             tour_title=t['tour_title'], why_title=t['why_title'], cta_title=t['cta_title'],

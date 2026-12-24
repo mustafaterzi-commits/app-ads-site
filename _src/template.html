@@ -21,7 +21,7 @@
 <meta property="og:locale" content="{{og_locale}}">
 <meta property="og:image" content="https://wavvytvplus.com/img/og.jpg">
 <link rel="stylesheet" href="/fonts/wavvy.css">
-<link rel="preload" as="image" href="{{shot_tv}}" fetchpriority="high">
+<link rel="preload" as="image" href="{{shot_tv}}" imagesrcset="{{set_tv}}" imagesizes="(max-width:640px) 92vw, (max-width:1180px) 72vw, 762px" fetchpriority="high">
 <style>
 /* "Gece" dili (2026-12-18): koyu zemin, okyanus geçişli başlıklar (aqua → mavi → iris), cam kartlar, her uygulama kendi
    renginde parlar. Yazı tipleri kendi sunucumuzdan. Hareketler prefers-reduced-motion'da durur. */
@@ -351,9 +351,9 @@ html[lang="hi"] h2,html[lang="hi"] h3{letter-spacing:0;line-height:1.3}
    <ul class="plat rv" aria-label="{{platforms}}"><li class="lbl">{{platforms}}</li>{{plat}}</ul>
    <div class="stagewrap rv">
     <div class="stack">
-     <div class="scr l"><img src="{{shot_cam}}" alt="" width="1280" height="720" loading="lazy"></div>
-     <div class="scr r"><img src="{{shot_player}}" alt="" width="1280" height="720" loading="lazy"></div>
-     <div class="scr c"><img src="{{shot_tv}}" alt="Wavvy TV Plus" width="1280" height="720" fetchpriority="high"></div>
+     <div class="scr l"><img src="{{shot_cam}}" srcset="{{set_cam}}" sizes="(max-width:900px) 46vw, 500px" alt="" width="1280" height="720" loading="lazy"></div>
+     <div class="scr r"><img src="{{shot_player}}" srcset="{{set_player}}" sizes="(max-width:900px) 46vw, 500px" alt="" width="1280" height="720" loading="lazy"></div>
+     <div class="scr c"><img src="{{shot_tv}}" srcset="{{set_tv}}" sizes="(max-width:640px) 92vw, (max-width:1180px) 72vw, 762px" alt="Wavvy TV Plus" width="1280" height="720" fetchpriority="high"></div>
      <div class="float f1"><img class="ic" src="{{icon_tv}}" alt="" width="36" height="36"><div><b>43</b><span>{{fact_langs}}</span></div></div>
      <div class="float f2"><img class="ic" src="{{icon_cam}}" alt="" width="36" height="36"><div><b>7</b><span>{{fact_apps}}</span></div></div>
     </div>

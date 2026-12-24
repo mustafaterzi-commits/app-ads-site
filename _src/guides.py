@@ -81,6 +81,19 @@ h1{line-height:1.12;padding-bottom:.06em}
 '''
 
 
+# Sekme / arama sonucu başlığı: dil başına ayrı ("Guides" İngilizce ve Fransızcada aynıydı, 2026-12-24).
+PAGE_TITLE = {
+    'en': 'IPTV, IP camera and Android TV guides',
+    'tr': 'IPTV, IP kamera ve Android TV rehberleri',
+    'de': 'Ratgeber zu IPTV, IP-Kameras und Android TV',
+    'es': 'Guías de IPTV, cámaras IP y Android TV',
+    'fr': 'Guides IPTV, caméras IP et Android TV',
+    'nl': 'Gidsen voor IPTV, IP-camera’s en Android TV',
+    'hi': 'IPTV, IP कैमरा और Android TV गाइड',
+    'pt-BR': 'Guias de IPTV, câmeras IP e Android TV',
+}
+
+
 def build(root, src, base, strings, apps, img_url, esc, att):
     names = {a[0]: (a[1], a[2], a[3]) for a in apps}
     with open(os.path.join(src, 'links.html'), encoding='utf-8') as f:
@@ -107,7 +120,7 @@ def build(root, src, base, strings, apps, img_url, esc, att):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · Wavvy</title>
+<title>{esc(PAGE_TITLE[code])} · Wavvy</title>
 <meta name="description" content="{att(desc)}">
 <link rel="canonical" href="{url}">
 {alts}
@@ -116,7 +129,7 @@ def build(root, src, base, strings, apps, img_url, esc, att):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#05070f">
 <meta property="og:site_name" content="Wavvy">
-<meta property="og:title" content="{att(title)} · Wavvy">
+<meta property="og:title" content="{att(PAGE_TITLE[code])} · Wavvy">
 <meta property="og:description" content="{att(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
