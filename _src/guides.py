@@ -81,6 +81,10 @@ h1{line-height:1.12;padding-bottom:.06em}
 '''
 
 
+# Yazı tipi tanımları sayfanın içinde (template.html ile aynı; ayrı CSS isteği ilk çizimi bekletiyordu, 2026-12-24).
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'fonts', 'wavvy.css'), encoding='utf-8') as _f:
+    FONT_CSS = re.sub(r'/\*.*?\*/', '', _f.read(), flags=re.S).replace('url(', 'url(/fonts/').replace('\n', '').strip()
+
 # Sekme / arama sonucu başlığı: dil başına ayrı ("Guides" İngilizce ve Fransızcada aynıydı, 2026-12-24).
 PAGE_TITLE = {
     'en': 'IPTV, IP camera and Android TV guides',
@@ -134,12 +138,12 @@ def build(root, src, base, strings, apps, img_url, esc, att):
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://wavvytvplus.com/img/og.jpg">
-<link rel="stylesheet" href="/fonts/wavvy.css">
+<style id="fonts">{FONT_CSS}</style>
 <style>{style}{CSS}</style>
 </head>
 <body>
 <main class="w">
- <div class="top"><a class="brand" href="{t['path']}"><img src="/favicon.png" alt="" width="28" height="28">Rize Teknoloji</a></div>
+ <div class="top"><a class="brand" href="{t['path']}"><img src="/img/logo-96.webp" alt="" width="28" height="28">Rize Teknoloji</a></div>
  <header class="hd"><h1>{esc(title)}</h1><p>{esc(desc)}</p></header>
 {chr(10).join(blocks)}
  <nav class="langs" aria-label="{att(t['lang_label'])}">{langs}</nav>
